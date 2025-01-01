@@ -1,39 +1,49 @@
 # MS Copilot
 
 ```
-import openai
-import base64
-from PIL import Image
-from io import BytesIO
-
-# OpenAIのAPIキーを設定
-openai.api_key = 'YOUR_API_KEY'
-
-def generate_and_save_image(prompt, file_name):
-    response = openai.Image.create(
-        prompt=prompt,
-        n=1,  # 生成する画像の数
-        size='512x512',  # 画像のサイズ
-        response_format='b64_json'
-    )
-    
-    # 画像データを取得
-    image_data = response['data'][0]['b64_json']
-    
-    # base64文字列を画像に変換
-    image = Image.open(BytesIO(base64.b64decode(image_data)))
-    
-    # 画像を表示
-    image.show()
-    
-    # 画像を保存
-    image.save(file_name)
-
-# プロンプトに基づいて画像を生成し、ファイルとして保存
-generate_and_save_image('A fantasy landscape with mountains and a river', 'generated_image.png')
+pip install openai
+pip install requests
 ```
 
+```
+import openai
+import requests
+
+# OpenAIのAPIキーを設定します
+openai.api_key = 'YOUR_API_KEY'
+
+# 画像生成のためのプロンプト
+prompt = "a sunset over a mountain range"
+
+# OpenAI APIを使って画像を生成します
+response = openai.Image.create(
+    prompt=prompt,
+    n=1,
+    size="512x512"
+)
+
+# 生成された画像のURLを取得します
+image_url = response['data'][0]['url']
+
+# 画像をダウンロードして保存します
+image_data = requests.get(image_url).content
+with open('generated_image.png', 'wb') as image_file:
+    image_file.write(image_data)
+
+print("画像が 'generated_image.png' として保存されました。")
+
+```
+
+desc\
+![image](https://github.com/user-attachments/assets/55e18129-52de-49f4-8ee1-02307a371689)\
+![image](https://github.com/user-attachments/assets/491aff0d-c2b9-4a8b-99c5-241a1a82fb6c)
+
+
 # Anthropic Claude
+
+```
+pip install openai requests
+```
 
 ```
 import os
@@ -87,3 +97,6 @@ if __name__ == "__main__":
     prompt = "青い空と白い雲がある美しい風景"
     generate_and_save_image(prompt)
 ```
+
+desc\
+![image](https://github.com/user-attachments/assets/3c0e4d2d-971f-45a1-b3e6-8af7991726d0)
