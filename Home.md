@@ -69,6 +69,7 @@ sequenceDiagram
 
 ## Upload Movie to TikTok(WIP)
 
+```mermaid
 sequenceDiagram
     participant sc as Script(GithubActions)
     participant cs as CloudStorage
@@ -88,3 +89,4 @@ sequenceDiagram
 
     sc ->> tk: upload video
     tk -->> sc: 
+```
