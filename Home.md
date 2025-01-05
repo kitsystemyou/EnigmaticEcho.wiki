@@ -5,7 +5,9 @@ Welcome to the EnigmaticEcho wiki!
   - call api with prompt and receive image
 - post SNS
   - twitter(x)
-  - bluesky
+  - Instagram?
+  - TikTok?(movie)
+  - bluesky?
   - mixi2?
 
 ## Basic Flow
