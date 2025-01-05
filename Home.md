@@ -1,6 +1,6 @@
 Welcome to the EnigmaticEcho wiki!
 
-## modules
+## functions
 - Call DALLE
   - call api with prompt and receive image
 - post SNS
