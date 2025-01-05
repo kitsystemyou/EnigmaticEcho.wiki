@@ -2,7 +2,7 @@ Welcome to the EnigmaticEcho wiki!
 
 ## functions
 - Call DALLE
-  - call api with prompt and receive image
+  - call api with prompt and receive image(of url)
 - post SNS
   - twitter(x)
   - Instagram?
