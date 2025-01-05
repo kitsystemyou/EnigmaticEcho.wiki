@@ -67,6 +67,24 @@ sequenceDiagram
     end
 ```
 
-## Upload Movie to TikTok
+## Upload Movie to TikTok(WIP)
 
-TBD
+sequenceDiagram
+    participant sc as Script(GithubActions)
+    participant cs as CloudStorage
+    participant tk as TikTok
+
+    sc ->> cs: get image urls(1day)
+    cs -->> sc: return image urls
+
+    loop Get Images
+    sc ->> cs: get image
+    cs -->> sc: return image
+    end
+
+    sc ->> sc: Generate Video from images
+    sc ->> cs: upload video
+    cs -->> sc: 
+
+    sc ->> tk: upload video
+    tk -->> sc: 
