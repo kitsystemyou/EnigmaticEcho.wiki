@@ -4,7 +4,7 @@ Welcome to the EnigmaticEcho wiki!
 - Call DALLE
   - call api with prompt and receive image(of url)
 - post SNS
-  - twitter(x)
+  - x(twitter)
   - Instagram?
   - TikTok?(movie)
   - bluesky?
